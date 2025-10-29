@@ -1,6 +1,5 @@
 import { createElement } from '../framework/render.js';
 
-
 function createBookFormComponentTemplate() {
     return (
         `
@@ -23,19 +22,33 @@ function createBookFormComponentTemplate() {
 
 
 export default class BookFormComponent {
+    #handleClick=null;
+
+    constructor({onClick}){
+        //super();
+        this.#handleClick = onClick;
+        //this.element.addEventListener('submit', this.#clickHandler);
+    }
+
   getTemplate() {
     return createBookFormComponentTemplate();
   }
 
+  #clickHandler = (evt) => {
+    evt.preventDefault();
+    this.#handleClick();
+  };
 
   getElement() {
     if (!this.element) {
       this.element = createElement(this.getTemplate());
+      this.element.querySelector('#book-form').addEventListener('submit', this.#clickHandler.bind(this));
     }
 
 
     return this.element;
   }
+  
 
 
   removeElement() {
